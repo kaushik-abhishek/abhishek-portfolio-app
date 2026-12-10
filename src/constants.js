@@ -221,7 +221,7 @@ export const experiences = [
   {
     id: 0,
     img: indegeneLogo,
-    role: 'Software Developer',
+    role: 'Senior Software Developer',
     company: 'Indegene Pvt. Ltd.',
     date: 'Feb 2026 - Present',
     desc: 'Leading development of full-stack enterprise solutions using React.js, Python (FastAPI), and PostgreSQL, delivering high-performance REST APIs and dynamic user interfaces.',

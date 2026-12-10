@@ -12,15 +12,15 @@ const About = () => {
         {/* Left Side */}
         <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
           {/* Greeting */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 leading-tight">
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 leading-tight">
             Hi, I am
-          </h1>
+          </p>
           {/* Name */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
             Abhishek Kaushik
-          </h2>
+          </h1>
           {/* Skills Heading with Typing Effect */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 text-[#8245ec] leading-tight">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 text-[#8245ec] leading-tight">
             <span className="text-white">I am </span>
             <ReactTypingEffect
               text={[
@@ -37,7 +37,7 @@ const About = () => {
                 <span className="text-[#8245ec]">{cursor}</span>
               )}
             />
-          </h3>
+          </h2>
           {/* About Me Paragraph */}
           <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
             I am a full-stack developer with 5 years of experience in building
@@ -73,7 +73,10 @@ const About = () => {
           >
             <img
               src={profileImage}
-              alt="Abhishek Kaushik"
+              alt="Portrait of Abhishek Kaushik, Software Developer"
+              width="896"
+              height="1152"
+              fetchPriority="high"
               className="w-full h-full rounded-full object-cover drop-shadow-[0_10px_20px_rgba(130,69,236,0.5)]"
             />
           </Tilt>

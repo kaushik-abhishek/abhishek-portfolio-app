@@ -50,7 +50,7 @@ const Navbar = ({ onOpenCertifications }) => {
     >
       <div className="text-white py-5 flex justify-between items-center">
         {/* Logo */}
-        <div className="text-lg font-semibold cursor-pointer">
+        <div className="text-lg font-semibold cursor-pointer shrink-0 whitespace-nowrap">
           <span className="text-[#8245ec]">&lt;</span>
           <span className="text-white">Abhishek</span>
           <span className="text-[#8245ec]">/</span>
@@ -59,7 +59,7 @@ const Navbar = ({ onOpenCertifications }) => {
         </div>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8 text-gray-300">
+        <ul className="hidden md:flex md:gap-4 lg:gap-8 mx-4 text-sm lg:text-base whitespace-nowrap text-gray-300">
           {menuItems.map(({ id, label }) => (
             <li
               key={id}
@@ -73,7 +73,7 @@ const Navbar = ({ onOpenCertifications }) => {
         </ul>
 
         {/* Social Icons */}
-        <div className="hidden md:flex space-x-4">
+        <div className="hidden md:flex shrink-0 gap-4 pl-4">
           <a
             href="https://github.com/kaushik-abhishek"
             target="_blank"
