@@ -1,17 +1,23 @@
-import About from './component/About/About'
-import BlurBlob from './component/BlurBlob'
-import Chatbot from './component/Chatbot/Chatbot'
-import Contact from './component/Contact/Contact'
-import Education from './component/Education/Education'
-import Experience from './component/Experience/Experience'
-import Footer from './component/Footer/Footer'
-import MultiLangPlayground from './component/MultiLangPlayground/MultiLangPlayground'
-import Navbar from './component/Navbar/Navbar'
-import Skills from './component/Skills/Skills'
+import { useCallback, useState } from 'react'
+import About from './components/About/About'
+import BlurBlob from './components/BlurBlob/BlurBlob'
+import Chatbot from './components/Chatbot/Chatbot'
+import Certifications from './components/Certifications/Certifications'
+import Contact from './components/Contact/Contact'
+import Education from './components/Education/Education'
+import Experience from './components/Experience/Experience'
+import Footer from './components/Footer/Footer'
+import MultiLangPlayground from './components/MultiLangPlayground/MultiLangPlayground'
+import Navbar from './components/Navbar/Navbar'
+import Skills from './components/Skills/Skills'
 
 const App = () => {
+  const [isCertOpen, setIsCertOpen] = useState(false)
+  const openCertifications = useCallback(() => setIsCertOpen(true), [])
+  const closeCertifications = useCallback(() => setIsCertOpen(false), [])
+
   return (
-    <div className="bg-[#050414]">
+    <div className="bg-[#050414] overflow-x-hidden">
       <BlurBlob
         position={{ top: '35%', left: '20%' }}
         size={{ width: '30%', height: '40%' }}
@@ -26,7 +32,7 @@ const App = () => {
 
       {/* Main Content */}
       <div className="relative pt-20">
-        <Navbar />
+        <Navbar onOpenCertifications={openCertifications} />
         <About />
         <Skills />
         <Experience />
@@ -36,9 +42,10 @@ const App = () => {
           <MultiLangPlayground />
         </div>
         <Contact />
-        <Footer />
+        <Footer onOpenCertifications={openCertifications} />
       </div>
       <Chatbot />
+      <Certifications isOpen={isCertOpen} onClose={closeCertifications} />
     </div>
   )
 }

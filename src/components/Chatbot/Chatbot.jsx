@@ -256,8 +256,8 @@ const Chatbot = () => {
           aria-label="Chat assistant"
           className={`fixed z-50 transition-all duration-300 ${
             isMinimized
-              ? 'bottom-6 right-6 w-80 h-16'
-              : 'bottom-4 left-4 right-4 w-[calc(100vw-2rem)] h-[480px] md:bottom-4 md:right-4 md:left-auto md:w-[380px] md:h-[480px]'
+              ? 'bottom-6 right-6 w-80 max-w-[calc(100vw-2rem)] h-16'
+              : 'bottom-4 left-4 right-4 w-[calc(100vw-2rem)] h-[480px] max-h-[calc(100dvh-2rem)] md:bottom-4 md:right-4 md:left-auto md:w-[380px]'
           }`}
         >
           <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden h-full flex flex-col">

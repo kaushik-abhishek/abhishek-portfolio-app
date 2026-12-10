@@ -221,7 +221,7 @@ const VersionSelector = ({ language, version, onChange, activeLang }) => {
   const selected = versions.find((v) => v.value === version)
 
   return (
-    <div className="relative flex items-center">
+    <div className="relative flex flex-wrap items-center gap-2">
       {/* Dropdown wrapper — gives us the custom arrow */}
       <div
         className="relative flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-mono cursor-pointer transition-all duration-200 hover:border-white/30"
@@ -240,7 +240,7 @@ const VersionSelector = ({ language, version, onChange, activeLang }) => {
           value={version}
           onChange={(e) => onChange(e.target.value)}
           aria-label={`Select ${language} version`}
-          className="absolute inset-0 w-full opacity-0 cursor-pointer"
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
           style={{ zIndex: 1 }}
         >
           {versions.map((v) => (
@@ -369,9 +369,10 @@ const MultiLangPlayground = () => {
       const next = [...prev, { text: safeText, type }]
       if (next.length <= maxLines) return next
 
+      const marker = `[Output capped to latest ${maxLines} lines]`
       const trimmed = next.slice(next.length - maxLines)
-      if (!trimmed.some((line) => line.text === '[Output capped to latest 300 lines]')) {
-        trimmed.unshift({ text: `[Output capped to latest ${maxLines} lines]`, type: 'system' })
+      if (!trimmed.some((line) => line.text === marker)) {
+        trimmed.unshift({ text: marker, type: 'system' })
       }
       return trimmed.slice(-maxLines)
     })
@@ -583,8 +584,11 @@ self.onmessage = (event) => {
         return 'error'
       }
 
+      let capturedOutput = ''
+      let errorMessage = null
+
       try {
-        // Redirect Python's stdout to capture print() output
+        // Redirect Python's stdout/stderr to capture print() output
         pyodide.runPython(`
 import sys
 import io
@@ -592,26 +596,29 @@ _stdout_capture = io.StringIO()
 sys.stdout = _stdout_capture
 sys.stderr = _stdout_capture
 `)
-        // Run the user's code
         pyodide.runPython(code)
-
-        // Collect captured output
-        const output = pyodide.runPython(`
+      } catch (err) {
+        // Pyodide surfaces Python exceptions with type + message
+        errorMessage = err.message
+      } finally {
+        // Always restore the streams (even after an exception) and keep any
+        // output printed before the failure.
+        capturedOutput = pyodide.runPython(`
 _out = _stdout_capture.getvalue()
 sys.stdout = sys.__stdout__
 sys.stderr = sys.__stderr__
+del _stdout_capture
 _out
 `)
-        if (output) {
-          // Split by newlines so each print() appears on its own line
-          output
-            .split('\n')
-            .filter(Boolean)
-            .forEach((line) => appendOutput(line, 'log'))
-        }
-      } catch (err) {
-        // Pyodide surfaces Python exceptions with type + message
-        appendOutput(`PythonError: ${err.message}`, 'error')
+      }
+
+      capturedOutput
+        .split('\n')
+        .filter(Boolean)
+        .forEach((line) => appendOutput(line, 'log'))
+
+      if (errorMessage !== null) {
+        appendOutput(`PythonError: ${errorMessage}`, 'error')
         return 'error'
       }
 
@@ -948,7 +955,7 @@ _out
   return (
     <section
       id="playground"
-      className="py-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans"
+      className="py-24 px-[7vw] lg:px-[20vw] font-sans"
     >
       {/* ── Section Title ── */}
       <div className="text-center mb-12">
@@ -958,8 +965,8 @@ _out
         </h2>
         <div className="w-32 h-1 bg-[#8245ec] mx-auto mt-2" />
         <p className="text-gray-400 mt-4 text-lg font-semibold">
-          Write and run JavaScript, Python, and Java directly in your browser —
-          no setup required.
+          Write and run JavaScript and Python directly in your browser — no
+          setup required.
         </p>
       </div>
 
@@ -990,8 +997,7 @@ _out
             </div>
 
             {/* Action buttons */}
-            <div className="flex items-center gap-2">
-              {/* Reset button */}
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleReset}
                 disabled={isRunning}
@@ -1042,7 +1048,7 @@ _out
           </div>
 
           {/* Row 2: Version selector — contextual per active language */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="text-xs text-gray-600 shrink-0">Version:</span>
             <VersionSelector
               language={language}
@@ -1056,7 +1062,7 @@ _out
         {/* ── Editor + Output Split ── */}
         <div className="flex flex-col lg:flex-row">
           {/* Editor Panel */}
-          <div className="flex-1 min-h-[300px] lg:min-h-[420px] border-b lg:border-b-0 lg:border-r border-white/10">
+          <div className="flex-1 min-w-0 min-h-[300px] lg:min-h-[420px] border-b lg:border-b-0 lg:border-r border-white/10">
             {/* File name indicator */}
             <div className="flex items-center gap-2 px-4 py-2 bg-black/20 border-b border-white/5">
               <div

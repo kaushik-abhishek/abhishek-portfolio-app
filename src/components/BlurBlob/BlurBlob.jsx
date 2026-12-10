@@ -1,4 +1,4 @@
-// components/BlurBlob.jsx
+// components/BlurBlob/BlurBlob.jsx
 import PropTypes from 'prop-types'
 
 const BlurBlob = ({ position, size }) => {

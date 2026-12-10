@@ -1,8 +1,18 @@
 import { useEffect, useState } from 'react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { FiMenu, FiX } from 'react-icons/fi'
+import PropTypes from 'prop-types'
 
-const Navbar = () => {
+const menuItems = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'certifications', label: 'Certifications' },
+]
+
+const Navbar = ({ onOpenCertifications }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [isScrolled, setIsScrolled] = useState(false)
@@ -12,27 +22,23 @@ const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   // Smooth scroll to section
   const handleMenuItemClick = (sectionId) => {
-    setActiveSection(sectionId)
     setIsOpen(false)
+    if (sectionId === 'certifications') {
+      onOpenCertifications()
+      return
+    }
+    setActiveSection(sectionId)
     const section = document.getElementById(sectionId)
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' })
     }
   }
-
-  const menuItems = [
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'work', label: 'Projects' },
-    { id: 'education', label: 'Education' },
-  ]
 
   return (
     <nav
@@ -72,6 +78,7 @@ const Navbar = () => {
             href="https://github.com/kaushik-abhishek"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub profile"
             className="text-gray-300 hover:text-[#8245ec]"
           >
             <FaGithub size={24} />
@@ -80,6 +87,7 @@ const Navbar = () => {
             href="https://www.linkedin.com/in/kaushikxabhishek/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
             className="text-gray-300 hover:text-[#8245ec]"
           >
             <FaLinkedin size={24} />
@@ -88,17 +96,15 @@ const Navbar = () => {
 
         {/* Mobile Menu Icon */}
         <div className="md:hidden">
-          {isOpen ? (
-            <FiX
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(false)}
-            />
-          ) : (
-            <FiMenu
-              className="text-3xl text-[#8245ec] cursor-pointer"
-              onClick={() => setIsOpen(true)}
-            />
-          )}
+          <button
+            type="button"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((open) => !open)}
+            className="text-3xl text-[#8245ec]"
+          >
+            {isOpen ? <FiX /> : <FiMenu />}
+          </button>
         </div>
       </div>
 
@@ -116,11 +122,12 @@ const Navbar = () => {
                 <button onClick={() => handleMenuItemClick(id)}>{label}</button>
               </li>
             ))}
-            <div className="flex space-x-4">
+            <li className="flex space-x-4">
               <a
                 href="https://github.com/kaushik-abhishek"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub profile"
                 className="text-gray-300 hover:text-white"
               >
                 <FaGithub size={24} />
@@ -129,16 +136,21 @@ const Navbar = () => {
                 href="https://www.linkedin.com/in/kaushikxabhishek/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
                 className="text-gray-300 hover:text-white"
               >
                 <FaLinkedin size={24} />
               </a>
-            </div>
+            </li>
           </ul>
         </div>
       )}
     </nav>
   )
+}
+
+Navbar.propTypes = {
+  onOpenCertifications: PropTypes.func.isRequired,
 }
 
 export default Navbar
